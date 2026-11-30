@@ -1,0 +1,700 @@
+/* =============================================================
+   RESERVATION PAGE
+   ============================================================= */
+
+.reservation-page {
+  background-color: var(--color-ivory);
+}
+
+/* =============================================================
+   PAGE BANNER
+   ============================================================= */
+
+.page-banner {
+  position: relative;
+  background: linear-gradient(120deg, #2b190f 0%, #4a2c1a 100%);
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+
+.page-banner__inner {
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.page-banner .eyebrow {
+  color: #e0b650;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.page-banner h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ivory);
+  margin-bottom: 0.85rem;
+}
+
+.page-banner h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  background-color: var(--color-gold);
+  margin: 1.25rem auto;
+}
+
+.page-banner__inner > p:last-child {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-taupe);
+}
+
+/* =============================================================
+   RESERVATION LAYOUT
+   ============================================================= */
+
+.reservation {
+  padding: 3.5rem 0 5rem;
+}
+
+.reservation__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.reservation__form-col,
+.reservation__summary-col {
+  min-width: 0;
+}
+
+.reservation-form {
+  background-color: #ffffff;
+  border: 1px solid var(--color-taupe);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(43, 25, 15, 0.05);
+}
+
+/* =============================================================
+   FORM SECTION HEADINGS
+   ============================================================= */
+
+.form-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-taupe);
+}
+
+.form-section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  border-radius: 50%;
+
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #795509;
+}
+
+.form-section-heading--spaced {
+  margin-top: 2rem;
+}
+
+/* =============================================================
+   ROOM SELECTION
+   ============================================================= */
+
+.room-select {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.room-option {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+
+  text-align: left;
+  font-family: var(--font-body);
+
+  background-color: #ffffff;
+  border: 1px solid var(--color-taupe);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.room-option:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(43, 25, 15, 0.08);
+}
+
+.room-option--active {
+  border-color: var(--color-gold-deep);
+  box-shadow: 0 0 0 2px rgba(201, 151, 43, 0.2);
+  background-color: #fffcf7;
+}
+
+.room-option:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 4px;
+}
+
+/* ROOM IMAGE */
+
+.room-option__visual {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.room-option__image {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.room-option:hover .room-option__image {
+  transform: scale(1.05);
+}
+
+/* SELECTED ROOM INDICATOR */
+
+.room-option__selected {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  background-color: var(--color-gold);
+  color: var(--color-espresso);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(43, 25, 15, 0.2);
+}
+
+/* ROOM INFORMATION */
+
+.room-option__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding: 0.85rem;
+}
+
+.room-option__body h4 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-espresso);
+  margin-bottom: 0.5rem;
+}
+
+.room-option__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #795509;
+  margin-bottom: 0.75rem;
+}
+
+.room-option__meta svg {
+  flex-shrink: 0;
+}
+
+.room-option__price {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-top: auto;
+}
+
+.room-option__price span {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--color-chocolate);
+}
+
+/* =============================================================
+   RESERVATION FORM CONTROLS
+   ============================================================= */
+
+.reservation-form .form-group {
+  min-width: 0;
+  margin-bottom: 1.25rem;
+}
+
+.reservation-form .form-group label {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-espresso);
+}
+
+.reservation-form .form-group input,
+.reservation-form .form-group textarea {
+  width: 100%;
+  min-height: 48px;
+  background-color: #fdfbf9;
+  border: 1px solid var(--color-taupe);
+  border-radius: 7px;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.reservation-form .form-group input:focus,
+.reservation-form .form-group textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--color-gold-deep);
+}
+
+.reservation-form .form-group input[aria-invalid="true"] {
+  border-color: #b3443a;
+}
+
+.reservation-form .form-group input::placeholder,
+.reservation-form .form-group textarea::placeholder {
+  color: #79695e;
+}
+
+.reservation-form textarea {
+  resize: vertical;
+  min-height: 110px;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.reservation-form .field-optional {
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: none;
+  color: #79695e;
+}
+
+.reservation-form .checkbox--terms {
+  margin-top: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.reservation-form .link-muted {
+  color: #795509;
+  font-weight: 600;
+}
+
+.reservation-form .link-muted:hover {
+  color: var(--color-espresso);
+}
+
+.reservation-form .form-notice {
+  margin-bottom: 1rem;
+}
+
+/* CONTINUE BUTTON */
+
+.reservation-form .btn-block {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 0.5rem;
+
+  background: linear-gradient(135deg, #d6aa45, #c9972b);
+
+  color: var(--color-espresso);
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  border-radius: 7px;
+  box-shadow: 0 5px 15px rgba(74, 44, 26, 0.1);
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.reservation-form .btn-block:hover {
+  background: linear-gradient(135deg, #e0b650, #c9972b);
+
+  transform: translateY(-1px);
+  box-shadow: 0 7px 20px rgba(74, 44, 26, 0.18);
+}
+
+/* =============================================================
+   LIVE BOOKING SUMMARY
+   ============================================================= */
+
+.reservation__summary-col {
+  position: sticky;
+  top: 100px;
+}
+
+.booking-summary {
+  background-color: #ffffff;
+  border: 1px solid var(--color-taupe);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(43, 25, 15, 0.06);
+  overflow: hidden;
+}
+
+.booking-summary__image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.booking-summary__body {
+  padding: 1.75rem;
+}
+
+.booking-summary__body > .eyebrow {
+  color: #795509;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.booking-summary__body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 1.25rem;
+}
+
+/* SELECTED ROOM DETAILS */
+
+.booking-summary__room h4 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 0.5rem;
+}
+
+.booking-summary__desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-chocolate);
+  margin-bottom: 0.75rem;
+}
+
+.booking-summary__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: #795509;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+/* BOOKING BREAKDOWN */
+
+.booking-summary__breakdown {
+  border-top: 1px solid var(--color-taupe);
+  padding-top: 1rem;
+  margin: 0;
+}
+
+.booking-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.6rem 0;
+  font-size: 0.85rem;
+}
+
+.booking-summary__row dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-chocolate);
+}
+
+.booking-summary__row dt svg {
+  flex-shrink: 0;
+  color: var(--color-gold-deep);
+}
+
+.booking-summary__row dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-espresso);
+  text-align: right;
+}
+
+/* ESTIMATED TOTAL */
+
+.booking-summary__row--total {
+  margin-top: 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-taupe);
+}
+
+.booking-summary__row--total dt {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+}
+
+.booking-summary__row--total dd {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #795509;
+}
+
+/* BOOKING NOTE */
+
+.booking-summary__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  margin-top: 1.5rem;
+  padding: 1rem;
+
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(184, 134, 11, 0.15);
+  border-radius: 7px;
+}
+
+.booking-summary__note svg {
+  flex-shrink: 0;
+  color: var(--color-gold-deep);
+}
+
+.booking-summary__note p {
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--color-chocolate);
+  margin: 0;
+}
+
+/* =============================================================
+   RESPONSIVE DESIGN
+   ============================================================= */
+
+@media (max-width: 1200px) {
+  .reservation__grid {
+    gap: 1.5rem;
+  }
+
+  .reservation-form {
+    padding: 1.5rem;
+  }
+
+  .room-option__image {
+    height: 105px;
+  }
+
+  .room-option__body {
+    padding: 0.75rem;
+  }
+
+  .booking-summary__body {
+    padding: 1.5rem;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .reservation__grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .reservation__summary-col {
+    position: static;
+  }
+
+  .room-option__image {
+    height: 150px;
+  }
+
+  .booking-summary__image {
+    height: 260px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 680px) {
+  .page-banner {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .page-banner h1 {
+    font-size: 2.25rem;
+  }
+
+  .reservation {
+    padding: 2rem 0 3rem;
+  }
+
+  .reservation-form {
+    padding: 1.25rem;
+  }
+
+  .form-section-heading {
+    font-size: 1.25rem;
+  }
+
+  .reservation-form .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .room-select {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .room-option {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .room-option__visual {
+    width: 42%;
+    flex-shrink: 0;
+  }
+
+  .room-option__image {
+    height: 100%;
+    min-height: 125px;
+  }
+
+  .room-option__body {
+    padding: 1rem;
+  }
+
+  .booking-summary__image {
+    height: 200px;
+  }
+
+  .booking-summary__body {
+    padding: 1.25rem;
+  }
+
+  .booking-summary__row--total dd {
+    font-size: 1.5rem;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+  .reservation-form {
+    padding: 1rem;
+  }
+
+  .room-option__visual {
+    width: 38%;
+  }
+
+  .room-option__body {
+    padding: 0.75rem;
+  }
+
+  .booking-summary__row {
+    font-size: 0.8rem;
+  }
+
+  .booking-summary__row--total dt {
+    font-size: 1rem;
+  }
+}
+
+/* =============================================================
+   RESERVATION BANNER REFINEMENT
+   ============================================================= */
+
+.reservation-page .page-banner {
+  padding: 1.75rem 1.5rem;
+}
+
+.reservation-page .page-banner .eyebrow {
+  margin-bottom: 0.65rem;
+}
+
+.reservation-page .page-banner h1 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  margin-bottom: 0.5rem;
+}
+
+.reservation-page .page-banner h1::after {
+  width: 40px;
+  margin: 0.75rem auto;
+}
+
+.reservation-page .page-banner__inner > p:last-child {
+  font-size: 0.9rem;
+}
+
+.reservation-page .reservation {
+  padding-top: 2.25rem;
+}
+
+@media (max-width: 680px) {
+  .reservation-page .page-banner {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .reservation-page .reservation {
+    padding-top: 1.5rem;
+  }
+}

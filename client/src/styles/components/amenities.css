@@ -1,0 +1,93 @@
+.section--amenities {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* Amenity cards */
+
+.amenity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-taupe);
+  border-radius: var(--radius-md);
+  padding: 36px 24px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.amenity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--color-gold);
+}
+
+/* Gold outline icons */
+
+.amenity-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  background-color: var(--color-ivory);
+  color: var(--color-gold-deep);
+  border-radius: 50%;
+  margin-bottom: 24px;
+  transition: background-color 0.3s ease;
+}
+
+.amenity-card:hover .amenity-card__icon {
+  background-color: var(--color-taupe);
+}
+
+/* Typography */
+
+.amenity-card h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  color: var(--color-espresso);
+  margin-bottom: 12px;
+}
+
+.amenity-card p {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-chocolate);
+  max-width: 280px;
+}
+
+/* Tablet and mobile responsiveness */
+
+@media (max-width: 880px) {
+  .amenities-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .amenity-card {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .section--amenities {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .amenity-card__icon {
+    width: 64px;
+    height: 64px;
+  }
+}

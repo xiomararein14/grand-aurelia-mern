@@ -1,0 +1,74 @@
+/* =============================================================
+   GRAND AURELIA HOTEL — DESIGN TOKENS
+   ============================================================= */
+
+:root {
+  /* ---- Color: unchanged brand palette ---- */
+  --color-espresso: #2b190f;
+  --color-chocolate: #4a2c1a;
+  --color-gold: #c9972b;
+  --color-gold-deep: #b8860b;
+  --color-ivory: #f7f1ec;
+  --color-taupe: #e8ddd6;
+  --color-beige: #d8b9a6;
+  --color-white: #ffffff;
+
+  /* Tints for subtle surfaces/dividers without new hues */
+  --color-ivory-soft: #fbf7f3;
+  --color-hairline: rgba(43, 25, 15, 0.1);
+  --color-overlay-dark: rgba(43, 25, 15, 0.55);
+
+  /* ---- Typography ---- */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Fluid type scale — editorial feel across breakpoints without
+     separate media-query overrides for every heading */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.05rem);
+  --text-lg: clamp(1.15rem, 1.1rem + 0.25vw, 1.3rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 1vw, 1.9rem);
+  --text-2xl: clamp(1.9rem, 1.6rem + 1.5vw, 2.5rem);
+  --text-3xl: clamp(2.4rem, 1.9rem + 2.5vw, 3.6rem);
+
+  --tracking-tight: -0.01em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.22em;
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.8;
+
+  /* ---- Spacing (8px rhythm) ---- */
+  --space-2xs: 0.375rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1.25rem;
+  --space-md: 2rem;
+  --space-lg: 3.25rem;
+  --space-xl: 5.5rem;
+  --space-2xl: 8rem;
+
+  /* ---- Shape & elevation ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --shadow-soft: 0 6px 20px rgba(43, 25, 15, 0.08);
+  --shadow-lifted: 0 18px 48px rgba(43, 25, 15, 0.16);
+  --shadow-panel: 0 24px 64px rgba(43, 25, 15, 0.22);
+
+  /* ---- Layout ---- */
+  --container-max: 1240px;
+  --container-narrow: 760px;
+
+  /* ---- Motion ---- */
+  --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 450ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Z-index scale ---- */
+  --z-header: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+}
