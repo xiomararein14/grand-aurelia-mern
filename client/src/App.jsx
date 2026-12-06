@@ -13,19 +13,13 @@ import Confirmation from "./pages/Confirmation.jsx";
 import MyReservations from "./pages/MyReservations.jsx";
 import MyProfile from "./pages/MyProfile.jsx";
 
-import { sampleReservations } from "./data/sampleReservations.js";
 import { sampleProfile } from "./data/sampleProfile.js";
 import { rooms } from "./data/rooms.js";
 
 function App() {
   /* SHARED RESERVATION STATE */
 
-  const [reservations, setReservations] = useState(() =>
-    sampleReservations.map((reservation) => ({
-      ...reservation,
-      roomImage: rooms.find((room) => room.id === reservation.roomId)?.image,
-    })),
-  );
+  const [reservations, setReservations] = useState([]);
 
   /* SHARED PROFILE STATE */
 

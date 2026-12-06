@@ -101,7 +101,9 @@ function MyProfile({ profile, setProfile, onLogout }) {
     }));
 
     setIsEditing(false);
-    setSuccessMessage("Your sample profile has been updated successfully.");
+    setSuccessMessage(
+      "Profile updated locally. Changes are not saved to the account service.",
+    );
   }
 
   function handleChangePasswordClick() {
@@ -131,7 +133,7 @@ function MyProfile({ profile, setProfile, onLogout }) {
 
           <aside className="profile-sidebar">
             {profile.isSample && (
-              <span className="sample-badge--inline">Sample Data</span>
+              <span className="sample-badge--inline">Preview Mode</span>
             )}
 
             <div className="profile-avatar" aria-hidden="true">
@@ -205,7 +207,7 @@ function MyProfile({ profile, setProfile, onLogout }) {
                       <Mail size={16} strokeWidth={1.5} />
                       Email Address
                     </dt>
-                    <dd>{profile.email}</dd>
+                    <dd>{profile.email || "Not available"}</dd>
                   </div>
 
                   <div className="profile-view-row">
@@ -213,7 +215,7 @@ function MyProfile({ profile, setProfile, onLogout }) {
                       <Phone size={16} strokeWidth={1.5} />
                       Contact Number
                     </dt>
-                    <dd>{profile.phone}</dd>
+                    <dd>{profile.phone || "Not provided"}</dd>
                   </div>
                 </dl>
               ) : (

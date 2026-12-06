@@ -74,7 +74,9 @@ function MyReservations({ reservations, setReservations }) {
 
       setActiveFilter("all");
 
-      setNotice("Your sample reservation has been cancelled.");
+      setNotice(
+        "Reservation cancelled locally. Changes are not saved to the booking service.",
+      );
     }
 
     if (dialog.type === "delete") {
@@ -88,7 +90,9 @@ function MyReservations({ reservations, setReservations }) {
 
       setActiveFilter("all");
 
-      setNotice("The sample reservation record has been removed.");
+      setNotice(
+        "Reservation record removed locally. Changes are not saved to the booking service.",
+      );
     }
 
     setDialog(null);
@@ -124,13 +128,13 @@ function MyReservations({ reservations, setReservations }) {
             </Link>
           </div>
 
-          {/* DEMONSTRATION NOTICE */}
+          {/* BOOKING SERVICE NOTICE */}
           <div className="reservations-demo-notice">
             <Info size={17} strokeWidth={1.5} />
 
             <p>
-              Preview mode: This page uses sample reservation data. Changes are
-              temporary and no actual bookings are affected.
+              The booking service is not yet connected. Your actual reservations
+              will appear here once the service is available.
             </p>
           </div>
 
@@ -227,8 +231,8 @@ function MyReservations({ reservations, setReservations }) {
         }
         message={
           dialog?.type === "cancel"
-            ? `Are you sure you want to cancel sample reservation ${dialog?.reservation.bookingReference}?`
-            : `Are you sure you want to remove sample reservation ${dialog?.reservation.bookingReference} from the list?`
+            ? `Are you sure you want to cancel reservation ${dialog?.reservation.bookingReference}?`
+            : `Are you sure you want to remove reservation ${dialog?.reservation.bookingReference} from the list?`
         }
         confirmLabel={
           dialog?.type === "cancel" ? "Cancel Reservation" : "Delete Record"

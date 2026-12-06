@@ -70,8 +70,8 @@ function Login({ onLogin }) {
       return;
     }
 
-    // Temporary demo credentials only.
-    // Real authentication will be implemented in the backend.
+    // Temporary frontend authentication for preview only.
+    // TODO: Replace with the existing backend authentication API.
 
     if (
       formData.email.trim().toLowerCase() !== "maria@example.com" ||
@@ -100,13 +100,14 @@ function Login({ onLogin }) {
         <p>Log in to continue your Grand Aurelia experience.</p>
       </header>
 
-      {/* TEMPORARY DEMO ACCOUNT */}
+      {/* TEMPORARY AUTHENTICATION NOTICE */}
 
       <div className="form-notice">
         <Info size={16} aria-hidden="true" />
 
         <div>
-          <strong>Demo Account</strong>
+          <strong>Preview Mode</strong>
+          <p>Authentication service is not yet connected.</p>
           <p>Email: maria@example.com</p>
           <p>Password: Demo1234</p>
         </div>
@@ -189,9 +190,7 @@ function Login({ onLogin }) {
               fontWeight: 600,
             }}
             onClick={() =>
-              setNotice(
-                "Password recovery will be available once the authentication service is connected.",
-              )
+              setNotice("Password recovery is currently unavailable.")
             }
           >
             Forgot password?
